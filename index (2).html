@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d5c">
+<title>بنك أسئلة MSK — اختبر نفسك</title>
+<style>
+  :root{
+    --ink:#0f2233;
+    --muted:#5b7186;
+    --line:#dbe6f0;
+    --brand:#0f6fa8;
+    --brand2:#12a4a4;
+    --green:#12915a;
+    --green-bg:#e7f7ee;
+    --red:#c62828;
+    --red-bg:#fdecec;
+    --amber:#b26a00;
+    --card:#ffffff;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+    background:linear-gradient(165deg,#eaf3fb 0%,#f6f9fc 45%,#eef7f4 100%);
+    color:var(--ink);
+    min-height:100vh;
+    padding:0 0 28px;
+    font-size:17px;
+    line-height:1.55;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 14px}
+  header.top{
+    position:sticky;top:0;z-index:20;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    padding:10px 0 8px;
+  }
+  .toprow{display:flex;align-items:center;gap:10px;justify-content:space-between}
+  .brandmark{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--brand)}
+  .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2))}
+  .chip{
+    font-size:13px;font-weight:700;color:#0b3f5c;background:#e6f1f8;
+    border-radius:999px;padding:5px 12px;white-space:nowrap
+  }
+  .chip.good{background:var(--green-bg);color:var(--green)}
+  .bar{height:8px;border-radius:999px;background:#e3ebf3;overflow:hidden;margin-top:8px}
+  .bar > i{display:block;height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .35s ease}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:0 8px 24px rgba(15,61,92,.07);
+    padding:18px 16px;
+    margin-top:16px;
+  }
+  .band{
+    display:flex;align-items:center;justify-content:space-between;
+    background:linear-gradient(90deg,#0f6fa8,#12a4a4);
+    color:#fff;border-radius:14px;padding:8px 12px;font-size:13px;font-weight:700;
+    letter-spacing:.2px
+  }
+  .band .sec-ar{font-size:14px}
+  .qnum{display:flex;align-items:center;gap:8px;margin:14px 0 10px}
+  .qnum b{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:34px;height:34px;border-radius:11px;
+    background:#eaf3fb;color:var(--brand);font-size:16px
+  }
+  .qnum span{font-size:13px;color:var(--muted);font-weight:600}
+  .stem{
+    direction:ltr;text-align:left;
+    font-size:17px;line-height:1.6;color:#12293a;
+    background:#f8fbfe;border:1px solid #e7eff7;border-radius:14px;padding:12px 14px
+  }
+  .choices{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+  .choice{
+    display:flex;align-items:flex-start;gap:10px;width:100%;
+    text-align:left;direction:ltr;
+    background:#fff;border:1.5px solid var(--line);border-radius:16px;
+    padding:12px 12px;font-size:16px;line-height:1.45;color:#12293a;
+    font-family:inherit;cursor:pointer;transition:transform .06s ease,background .15s,border-color .15s;
+  }
+  .choice:active{transform:scale(.995)}
+  .choice .letter{
+    flex:0 0 30px;height:30px;border-radius:10px;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:#eef4fa;color:#0d4d73;font-weight:800;font-size:15px
+  }
+  .choice .txt{flex:1;padding-top:3px}
+  .choice.picked{border-color:#8fb6d6;background:#f4f9fd}
+  .choice.correct{border-color:var(--green);background:var(--green-bg)}
+  .choice.correct .letter{background:var(--green);color:#fff}
+  .choice.wrong{border-color:var(--red);background:var(--red-bg)}
+  .choice.wrong .letter{background:var(--red);color:#fff}
+  .choice[disabled]{cursor:default;opacity:1}
+  .choice.dim{opacity:.55}
+
+  .verdict{margin-top:16px;border-radius:16px;padding:14px;border:1.5px solid}
+  .verdict.ok{background:var(--green-bg);border-color:#b7e3c9}
+  .verdict.no{background:var(--red-bg);border-color:#f2c4c4}
+  .verdict h2{margin:0;font-size:26px;font-weight:800;display:flex;align-items:center;gap:8px}
+  .verdict.ok h2{color:var(--green)}
+  .verdict.no h2{color:var(--red)}
+  .answerline{margin-top:8px;font-size:15px;font-weight:700;color:#123}
+  .answerline .en{direction:ltr;display:inline-block;text-align:left}
+  .explain{
+    margin-top:10px;background:#fff;border:1px solid #e7eff7;border-radius:12px;
+    padding:11px 12px;font-size:16px;line-height:1.85;color:#1a2f3f
+  }
+  .explain .en{direction:ltr;unicode-bidi:isolate}
+  .btn{
+    display:block;width:100%;border:0;border-radius:16px;padding:15px 16px;
+    font-size:17px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:14px;
+    background:linear-gradient(90deg,#0f6fa8,#12a4a4);color:#fff;
+    box-shadow:0 6px 16px rgba(15,111,168,.25)
+  }
+  .btn.ghost{background:#fff;color:#0d4d73;border:1.5px solid #cfe0ee;box-shadow:none}
+  .btn:active{transform:translateY(1px)}
+
+  /* start screen */
+  .hero{text-align:center;padding:26px 16px 6px}
+  .hero .badge{
+    display:inline-block;background:#e6f1f8;color:#0b3f5c;font-weight:700;
+    font-size:13px;border-radius:999px;padding:6px 14px
+  }
+  .hero h1{font-size:27px;margin:14px 0 6px;line-height:1.35}
+  .hero p{color:var(--muted);margin:0 auto;max-width:430px;font-size:16px}
+  .stats{display:flex;gap:10px;margin:18px 0 0;justify-content:center;flex-wrap:wrap}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;min-width:96px}
+  .stat b{display:block;font-size:20px;color:var(--brand)}
+  .stat span{font-size:12px;color:var(--muted)}
+
+  /* final screen */
+  .scorebig{font-size:44px;font-weight:900;color:var(--brand);line-height:1.1}
+  .scorebig small{font-size:20px;color:var(--muted);font-weight:700}
+  .wronglist{list-style:none;padding:0;margin:12px 0 0}
+  .wronglist li{
+    border:1px solid #f0d6d6;background:#fdf6f6;border-radius:12px;
+    padding:10px 12px;margin-bottom:8px;font-size:15px
+  }
+  .wronglist .wn{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 6px;border-radius:9px;background:#fff;border:1px solid #f0c9c9;font-weight:800;color:var(--red);margin-left:8px;font-size:13px}
+  .wronglist .wa{direction:ltr;display:inline-block;text-align:left;font-weight:700;color:#123}
+  .muted{color:var(--muted);font-size:14px}
+  .encouragement{
+    text-align:center;font-weight:700;color:#0d4d73;background:#eef7f4;
+    border:1px dashed #b9dcd4;border-radius:14px;padding:10px;margin-top:14px;font-size:15px
+  }
+  .foot{text-align:center;color:#8ba0b2;font-size:12px;margin-top:18px}
+  @media (max-width:360px){
+    body{font-size:16px}
+    .choice{font-size:15px}
+  }
+</style>
+</head>
+<body>
+<header class="top" id="topbar" hidden>
+  <div class="wrap">
+    <div class="toprow">
+      <div class="brandmark"><span class="dot"></span> MSK REVISION</div>
+      <div class="chip" id="counter">سؤال ١ من ٣٥</div>
+      <div class="chip good" id="scorechip">صح ٠</div>
+    </div>
+    <div class="bar"><i id="progress"></i></div>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<script>
+const QUESTIONS = [
+  {n:1,sec:"U",q:"A 46-year-old woman develops prominence of the medial border of her right scapula when pushing against a wall after mastectomy. Which nerve is most likely injured?",ch:["Long thoracic nerve","Lateral pectoral nerve","Thoracodorsal nerve","Dorsal scapular nerve"],a:0,ex:"الـ clue هو بروز الحد الإنسي للـ <span class=\"en\">scapula (winging)</span> لما تزق في الحيطة، وده معناه إن الـ <span class=\"en\">serratus anterior</span> اللي بيشد الـ <span class=\"en\">scapula</span> على الصدر بقى مرتخي. الـ <span class=\"en\">long thoracic nerve</span> هو اللي بيغذي العضلة دي، والـ <span class=\"en\">mastectomy</span> في الـ history بتلفت نظرك ناحيته. باقي الاختيارات أعصاب تانية مش هي اللي بتشل الـ <span class=\"en\">serratus anterior</span>."},
+  {n:2,sec:"U",q:"A surgeon traces a superficial vein in the deltopectoral groove to its termination in the axillary vein. Which fascia must this vein pierce?",ch:["Axillary fascia","Deep fascia over serratus anterior","Clavipectoral fascia","Superficial fascia of the arm"],a:2,ex:"الوريد السطحي اللي في الـ <span class=\"en\">deltopectoral groove</span> هو الـ <span class=\"en\">cephalic vein</span>، والملف بيقول إنه بيخترق الـ <span class=\"en\">clavipectoral fascia</span> قبل ما يدخل الـ <span class=\"en\">axillary vein</span>. فالـ <span class=\"en\">fascia</span> المطلوبة هي دي، وباقي الاختيارات <span class=\"en\">fasciae</span> تانية مش على مسار الوريد."},
+  {n:3,sec:"U",q:"A 32-year-old man can abduct his arm to 90°, but further elevation is markedly impaired. Deltoid power and shoulder shrug are preserved, and the scapula wings on wall pushing. Which lost action best explains the limitation?",ch:["Upward rotation of the scapula by serratus anterior","Abduction of the humerus by middle deltoid","Retraction of the scapula by rhomboids","Initiation of abduction by supraspinatus"],a:0,ex:"المريض بيوصل لـ ٩٠° وبعدها الرفع بيتوقف، والـ <span class=\"en\">deltoid</span> قوته كويسة والـ <span class=\"en\">shrug</span> سليم. يعني المشكلة مش في الـ <span class=\"en\">deltoid</span> ولا في الـ <span class=\"en\">trapezius</span>، لكن في الـ <span class=\"en\">upward rotation</span> بتاعة الـ <span class=\"en\">scapula</span> اللي بتكمل الرفع فوق. والـ <span class=\"en\">winging</span> جنب ده بيقفلها على الـ <span class=\"en\">serratus anterior</span>."},
+  {n:4,sec:"U",q:"A surgical incision exposes the posterior axillary fold in a 37-year-old patient. Which pair of muscles forms this fold?",ch:["Teres minor and supraspinatus","Latissimus dorsi and teres major","Pectoralis major and pectoralis minor","Biceps brachii and coracobrachialis"],a:1,ex:"سؤال حفظ مباشر: الـ <span class=\"en\">posterior axillary fold</span> بيتكوّن من الـ <span class=\"en\">latissimus dorsi</span> والـ <span class=\"en\">teres major</span>. الاختيارات التانية مجموعات عضلية تانية مش هي اللي بتعمل الـ <span class=\"en\">fold</span> ده."},
+  {n:5,sec:"U",q:"An angiogram identifies an arterial segment lying directly deep to pectoralis minor. Which pair of branches normally arises from this segment?",ch:["Subscapular and posterior circumflex humeral arteries","Superior thoracic and lateral thoracic arteries","Anterior and posterior circumflex humeral arteries","Thoracoacromial and lateral thoracic arteries"],a:3,ex:"الشريان اللي تحت الـ <span class=\"en\">pectoralis minor</span> مباشرةً هو الـ <span class=\"en\">second part</span> من الـ <span class=\"en\">axillary artery</span>، والملف بيقول إن الجزء ده هو اللي بيطلع منه الـ <span class=\"en\">thoracoacromial</span> والـ <span class=\"en\">lateral thoracic</span>. أي زوج تاني مش فروع الجزء التاني."},
+  {n:6,sec:"U",q:"During axillary lymph node dissection, a surgeon identifies nodes within the axillary fat at the base of the axilla. Which group is being examined?",ch:["Apical axillary nodes","Subscapular axillary nodes","Pectoral axillary nodes","Central axillary nodes"],a:3,ex:"الـ clue إن الـ <span class=\"en\">nodes</span> موجودة في الـ <span class=\"en\">axillary fat</span> عند قاعدة الـ <span class=\"en\">axilla</span>، والملف بيحدد إن ده مكان الـ <span class=\"en\">central group</span> بالظبط. الـ <span class=\"en\">apical</span> والـ <span class=\"en\">pectoral</span> والـ <span class=\"en\">subscapular</span> مواضعهم تانية مش قاعدة الـ <span class=\"en\">axilla</span>."},
+  {n:7,sec:"U",q:"A 41-year-old patient has a penetrating axillary wound with selective damage to the posterior cord of the brachial plexus. Which two major terminal nerves are most likely affected together?",ch:["Axillary and radial nerves","Musculocutaneous and ulnar nerves","Musculocutaneous and median nerves","Median and ulnar nerves"],a:0,ex:"لو الضرر على الـ <span class=\"en\">posterior cord</span> بس، يبقى الاتنين اللي بيطلعوا منه هما اللي هيتأثروا مع بعض. والملف بيقول إن الـ <span class=\"en\">axillary</span> والـ <span class=\"en\">radial</span> فروع الـ <span class=\"en\">posterior cord</span>، فالاختيار اللي بيجمعهم هو الصح."},
+  {n:8,sec:"U",q:"Angiography in a 53-year-old patient shows an occlusion just below the lower margin of pectoralis minor. The lateral thoracic artery is patent, but antegrade flow into the subscapular and both circumflex humeral arteries is interrupted. Which arterial segment is occluded?",ch:["Brachial artery immediately distal to teres major","Third part of the axillary artery","Second part of the axillary artery","First part of the axillary artery"],a:1,ex:"الـ <span class=\"en\">occlusion</span> تحت الحد السفلي للـ <span class=\"en\">pectoralis minor</span> = الجزء التالت من الـ <span class=\"en\">axillary artery</span>. الـ <span class=\"en\">lateral thoracic</span> لسه شغال لأنه فرع من الجزء التاني، لكن الـ <span class=\"en\">subscapular</span> والـ <span class=\"en\">circumflexes</span> اتأثروا لأنهم <span class=\"en\">downstream</span> في الجزء التالت. كده الجزء المسدود هو التالت مش الأول ولا التاني."},
+  {n:9,sec:"U",q:"A 46-year-old patient has a tear involving both infraspinatus and teres minor tendons. Which combined functional change is expected?",ch:["Weak initial abduction and reduced superior cuff support","Weak flexion and reduced inferior cuff support","Weak lateral rotation and reduced posterior cuff support","Weak medial rotation and reduced anterior cuff support"],a:2,ex:"الاتنين اللي ورا في الـ <span class=\"en\">cuff</span>: <span class=\"en\">infraspinatus</span> والـ <span class=\"en\">teres minor</span>، ووظيفتهم الـ <span class=\"en\">lateral rotation</span> وتقوية الـ <span class=\"en\">posterior capsule</span>. فلو اتقطعوا: ضعف في الـ <span class=\"en\">lateral rotation</span> ودعم <span class=\"en\">posterior</span> أقل. الاختيارات التانية بتحط الوظيفة ناحية فوق أو ناحية قدام، وده مش مكانهم."},
+  {n:10,sec:"U",q:"A 23-year-old man falls on his shoulder and fractures the surgical neck of the humerus. He has a flattened shoulder contour and numbness over the lower deltoid. Which nerve has been injured?",ch:["Radial nerve","Axillary nerve","Suprascapular nerve","Upper subscapular nerve"],a:1,ex:"كسر الـ <span class=\"en\">surgical neck</span> + كتف مفلطح + تنميل في الجلد فوق الـ <span class=\"en\">lower deltoid</span> = الـ <span class=\"en\">axillary nerve</span>. الملف بيقول إنه بيلف حوالين الـ <span class=\"en\">surgical neck</span> وبيغذي الـ <span class=\"en\">deltoid</span> والـ <span class=\"en\">teres minor</span> والجلد فوق الـ <span class=\"en\">lower deltoid</span>، فالحتة والعلامات الاتنين على بعض."},
+  {n:11,sec:"U",q:"A 58-year-old patient cannot initiate abduction normally but can continue the movement when the examiner places the arm at 20° of abduction. Which tendon is most likely torn?",ch:["Teres major tendon","Supraspinatus tendon","Subscapularis tendon","Deltoid tendon"],a:1,ex:"مش قادر يبدأ الـ <span class=\"en\">abduction</span>، لكن لما الإيد تتحط على ٢٠° بيكمل عادي. يعني اللي واقع هو بداية الحركة (٠–١٥°) اللي بيعملها الـ <span class=\"en\">supraspinatus</span>، والـ <span class=\"en\">deltoid</span> لسه شغال فبيكمل. أي <span class=\"en\">tendon</span> تاني مش هو المسؤول عن بداية الـ <span class=\"en\">abduction</span>."},
+  {n:12,sec:"U",q:"After posterior shoulder trauma, a patient develops deltoid and teres minor weakness. Imaging also reveals injury to the posterior circumflex humeral vessels. Which anatomical space localizes both injuries?",ch:["Deltopectoral groove","Lower triangular space","Quadrangular space","Upper triangular space"],a:2,ex:"ضعف الـ <span class=\"en\">deltoid</span> والـ <span class=\"en\">teres minor</span> = مشكلة في الـ <span class=\"en\">axillary nerve</span>، وجنبها إصابة الـ <span class=\"en\">posterior circumflex humeral vessels</span>. الحتة الوحيدة اللي فيها الاتنين مع بعض هي الـ <span class=\"en\">quadrangular space</span>، وده اللي الملف بيقوله."},
+  {n:13,sec:"U",q:"A 30-year-old man has a stab wound between biceps brachii and brachialis. He develops weak elbow flexion and supination with sensory loss over the lateral forearm. Which nerve is injured?",ch:["Musculocutaneous nerve","Radial nerve","Ulnar nerve","Median nerve"],a:0,ex:"الجرح بين الـ <span class=\"en\">biceps</span> والـ <span class=\"en\">brachialis</span>، وده مسار الـ <span class=\"en\">musculocutaneous nerve</span>. العلامات: ضعف <span class=\"en\">flexion</span> للكوع وضعف <span class=\"en\">supination</span>، وحس ضايع على الـ <span class=\"en\">lateral forearm</span> لأن العصب بيكمل كـ <span class=\"en\">lateral cutaneous nerve of the forearm</span>. باقي الأعصاب مساراتها مش بين العضلتين دول."},
+  {n:14,sec:"U",q:"While exploring the middle of the arm at the insertion of coracobrachialis, a surgeon identifies a nerve crossing anterior to the brachial artery from lateral to medial. Which nerve is it?",ch:["Musculocutaneous nerve","Radial nerve","Ulnar nerve","Median nerve"],a:3,ex:"الـ clue في نص الـ <span class=\"en\">arm</span>: عصب بيعدي قدام الـ <span class=\"en\">brachial artery</span> من <span class=\"en\">lateral</span> لـ <span class=\"en\">medial</span>. ده وصف الـ <span class=\"en\">median nerve</span> بالظبط زي ما الملف بيقول. مش الـ <span class=\"en\">musculocutaneous</span> (اللي بين العضلات) ولا الـ <span class=\"en\">radial</span> ولا الـ <span class=\"en\">ulnar</span>."},
+  {n:15,sec:"U",q:"Following venipuncture in the median cubital vein, a deep puncture passes through the bicipital aponeurosis immediately medial to the biceps tendon. Brisk pulsatile bleeding occurs. Which deep structure is most likely punctured?",ch:["Biceps tendon","Radial nerve","Brachial artery","Median nerve"],a:2,ex:"الـ <span class=\"en\">venipuncture</span> في الـ <span class=\"en\">median cubital vein</span>، والإبرة عدّت الـ <span class=\"en\">bicipital aponeurosis</span> جنب الـ <span class=\"en\">biceps tendon</span> من الناحية الإنسية. اللي هناك هو الـ <span class=\"en\">brachial artery</span> (إنيس للـ <span class=\"en\">tendon</span> وتحت الـ <span class=\"en\">aponeurosis</span>)، والنزيف <span class=\"en\">pulsatile</span> = شريان. فالـ <span class=\"en\">biceps tendon</span> مش هو اللي بينزف، والأعصاب مش بتدي نزيف <span class=\"en\">pulsatile</span>."},
+  {n:16,sec:"U",q:"A 38-year-old man experiences sudden pain in the anterior aspect of his arm while attempting to catch a falling box. Examination reveals bruising near the elbow and marked weakness of resisted forearm supination with the elbow flexed. Imaging reveals tendon avulsion from the radial tuberosity. Which muscle is most likely injured?",ch:["Brachialis","Biceps brachii","Coracobrachialis","Brachioradialis"],a:1,ex:"الـ clue الأساسي: الـ <span class=\"en\">tendon</span> اتقلع من الـ <span class=\"en\">radial tuberosity</span>، وفيه ضعف واضح في الـ <span class=\"en\">resisted supination</span> والكوع مثني. الاتنين بيشاوروا على الـ <span class=\"en\">biceps brachii</span> اللي بيشد من الـ <span class=\"en\">radial tuberosity</span> وبيعمل <span class=\"en\">supination</span>. باقي الاختيارات عضلات مش هي اللي على الـ <span class=\"en\">radial tuberosity</span>."},
+  {n:17,sec:"U",q:"During fixation of a humeral shaft fracture, a surgeon identifies the radial nerve in the spiral groove. Which artery accompanies it at this location?",ch:["Brachial artery","Superior ulnar collateral artery","Profunda brachii artery","Posterior circumflex humeral artery"],a:2,ex:"الـ <span class=\"en\">radial nerve</span> في الـ <span class=\"en\">spiral groove</span> بيمشي مع الـ <span class=\"en\">profunda brachii artery</span>. الملف بيقول إنهم بيعّدوا الـ <span class=\"en\">spiral groove</span> والـ <span class=\"en\">lower triangular space</span> مع بعض، فالشريان المصاحب هو الـ <span class=\"en\">profunda brachii</span>، مش الـ <span class=\"en\">brachial</span> ولا الـ <span class=\"en\">circumflex</span>."},
+  {n:18,sec:"U",q:"A patient develops wrist drop after radial nerve injury. Which muscular imbalance explains this deformity?",ch:["Unopposed supinators acting after loss of pronation","Unopposed wrist flexors acting after loss of wrist extension","Unopposed wrist extensors acting after loss of wrist flexion","Unopposed finger abductors acting after loss of finger adduction"],a:1,ex:"الـ <span class=\"en\">wrist drop</span> سببه إن الـ <span class=\"en\">wrist extensors</span> (اللي بيغذيها الـ <span class=\"en\">radial nerve</span>) وقفت، فالـ <span class=\"en\">wrist flexors</span> اللي شغالة شدّت الإيد لتحت من غير مقاومة. الاختيار B هو اللي بيوصف الخلل ده؛ الباقي بيتكلم عن <span class=\"en\">supination</span> أو <span class=\"en\">finger abduction</span>، ودي مش سبب الـ <span class=\"en\">drop</span>."},
+  {n:19,sec:"U",q:"A 55-year-old man using poorly fitted axillary crutches develops loss of elbow extension, wrist and finger extension, and sensation over the posterior arm. Where is the radial nerve lesion most likely located?",ch:["Axilla","Deep branch in the supinator","Distal spiral groove","Superficial branch near the wrist"],a:0,ex:"الـ <span class=\"en\">crutches</span> في الـ <span class=\"en\">axilla</span> بتضغط على الـ <span class=\"en\">radial nerve</span> في مكانه القريب. العلامات: ضياع <span class=\"en\">extension</span> للكوع (<span class=\"en\">triceps</span>) + ضياع <span class=\"en\">extension</span> للـ <span class=\"en\">wrist</span> والصوابع + حس ضايع على الـ <span class=\"en\">posterior arm</span>. ده كله معناه إن الإصابة عالية في الـ <span class=\"en\">axilla</span>، مش في الـ <span class=\"en\">groove</span> ولا في الـ <span class=\"en\">supinator</span> ولا عند الـ <span class=\"en\">wrist</span>."},
+  {n:20,sec:"U",q:"A 26-year-old man develops inability to extend the fingers and thumb after an injury near the supinator. Wrist extension is partly preserved and cutaneous sensation is intact. Which nerve branch is damaged?",ch:["Deep branch of radial nerve","Posterior cutaneous nerve of the forearm","Lower lateral cutaneous nerve of the arm","Superficial branch of radial nerve"],a:0,ex:"الإصابة بعد الـ <span class=\"en\">supinator</span>: الصوابع والإبهام مش بيتمدوا (<span class=\"en\">posterior forearm extensors</span>)، لكن الـ <span class=\"en\">wrist extension</span> لسه شوية شغال لأن الـ <span class=\"en\">extensor carpi radialis longus</span> بياخد فرعه قبل الـ <span class=\"en\">supinator</span>، والحس سليم لأن الـ <span class=\"en\">deep branch</span> مش بيوزع حس. ده يخليها الـ <span class=\"en\">deep branch</span> مش الـ <span class=\"en\">superficial</span>."},
+  {n:21,sec:"U",q:"After a mid-shaft humeral fracture, a patient has wrist drop and weak finger extension, but elbow extension and posterior arm and forearm sensation are preserved. Sensation in the dorsal first web space is reduced. Which lesion level fits the complete pattern best?",ch:["Axilla proximal to triceps branches","Distal spiral groove before radial nerve division","Superficial radial branch at the wrist","Deep radial branch after entering supinator"],a:1,ex:"الصورة كلها: <span class=\"en\">wrist drop</span> وضعف <span class=\"en\">extension</span> للصوابع، لكن الكوع بيتمد والحس في الذراع والساعد سليم ما عدا الـ <span class=\"en\">dorsal first web space</span>. يعني الإصابة بعد فروع الـ <span class=\"en\">triceps</span> وبعد الفروع الجلدية، فتبقى في نهاية الـ <span class=\"en\">spiral groove</span> القريبة، قبل ما العصب يتقسم. لو كانت في الـ <span class=\"en\">axilla</span> كان الكوع وقع كمان."},
+  {n:22,sec:"U",q:"During shoulder arthroscopy, the surgeon inspects the tendon of the long head of biceps at the glenohumeral joint. Which relationship to the capsule and synovial cavity is normal?",ch:["Extracapsular and extrasynovial","Intracapsular and intrasynovial","Extracapsular and intrasynovial","Intracapsular and extrasynovial"],a:3,ex:"سؤال حفظ: وتر الـ <span class=\"en\">long head of biceps</span> جوه الـ <span class=\"en\">capsule</span> (<span class=\"en\">intracapsular</span>) لكن بره الـ <span class=\"en\">synovial cavity</span> (<span class=\"en\">extrasynovial</span>)، لأن ليه غلاف <span class=\"en\">synovial</span> بيعزله. الاختيارات التانية بتخليه جوه الـ <span class=\"en\">synovial</span> أو بره الـ <span class=\"en\">capsule</span>، والاتنين غلط."},
+  {n:23,sec:"U",q:"A 19-year-old throwing athlete develops medial elbow instability under valgus stress. Which structure is most likely injured?",ch:["Annular ligament","Interosseous membrane of the forearm","Radial collateral ligament","Ulnar collateral ligament"],a:3,ex:"الـ <span class=\"en\">medial elbow instability</span> مع الـ <span class=\"en\">valgus stress</span> = الـ <span class=\"en\">ulnar collateral ligament</span>، لأنه هو اللي بيقوّي الناحية الإنسية ويقاوم الـ <span class=\"en\">valgus</span>. الـ <span class=\"en\">annular</span> بيمسك رأس الـ <span class=\"en\">radius</span>، والـ <span class=\"en\">radial collateral</span> على الناحية الوحشية، فمش هما."},
+  {n:24,sec:"U",q:"A 3-year-old child refuses to use her arm after being pulled by the hand. Examination suggests subluxation of the radial head from its supporting ligament. Which structure is involved?",ch:["Interosseous membrane of the forearm","Ulnar collateral ligament of the elbow","Annular ligament","Radial collateral ligament of the elbow"],a:2,ex:"طفلة اتشدت من إيدها وبعدها مش عايزة تستخدم الإيد = <span class=\"en\">subluxation</span> لرأس الـ <span class=\"en\">radius</span>. اللي بيمسكه هو الـ <span class=\"en\">annular ligament</span> اللي بيلف حوالين الـ <span class=\"en\">radial head</span> ويثبته على الـ <span class=\"en\">ulna</span>. فالرباط المصاب هو ده، مش الـ <span class=\"en\">collateral ligaments</span> ولا الـ <span class=\"en\">interosseous membrane</span>."},
+  {n:25,sec:"U",q:"A 35-year-old patient with a distal forearm injury has restricted pronation and supination but preserved wrist flexion and extension. A trainee proposes that the distal radioulnar and radiocarpal joints are a single articulation. Which assessment is anatomically correct?",ch:["They form one joint; the distal radioulnar and radiocarpal cavities normally communicate.","They are separate joints; an articular disc separates the distal radioulnar joint from the wrist.","They are separate joints; the ulnar head directly articulates with the scaphoid at the wrist.","They are separate joints; the interosseous membrane separates the distal radioulnar joint from the wrist."],a:1,ex:"السؤال بيختبر هل الـ <span class=\"en\">DRUJ</span> والـ <span class=\"en\">radiocarpal</span> مفصل واحد. الملف بيقول لأ: الاتنين منفصلين، والـ <span class=\"en\">articular disc</span> هو اللي بيفصل الـ <span class=\"en\">distal radioulnar joint</span> عن الـ <span class=\"en\">wrist</span>، والـ <span class=\"en\">DRUJ</span> مفصل <span class=\"en\">pivot</span> والـ <span class=\"en\">wrist</span> <span class=\"en\">ellipsoid</span>. الاختيار اللي يقول إنهم واحد، أو إن الـ <span class=\"en\">ulna</span> بتمسك الـ <span class=\"en\">scaphoid</span> مباشرةً، غلط."},
+  {n:26,sec:"L",q:"A 24-year-old patient has recurrent lateral displacement of the patella during knee extension. Which muscle normally counteracts this lateral tendency?",ch:["Vastus lateralis","Rectus femoris","Vastus medialis","Vastus intermedius"],a:2,ex:"الـ <span class=\"en\">patella</span> بتحاول تخرج ناحية <span class=\"en\">lateral</span> وقت الـ <span class=\"en\">extension</span>. اللي بيقاوم ده هو الـ <span class=\"en\">vastus medialis</span>، وتحديدًا أليافه السفلية اللي بتشد ناحية <span class=\"en\">medial</span> وتثبّت الـ <span class=\"en\">patella</span>. الـ <span class=\"en\">vastus lateralis</span> بيشد في الاتجاه العكس، والباقي مش ليه الدور ده."},
+  {n:27,sec:"L",q:"A 48-year-old man develops marked thigh adduction weakness after surgery along the medial pelvic wall. Knee extension is preserved. Which nerve is most likely injured?",ch:["Femoral nerve","Obturator nerve","Superior gluteal nerve","Common fibular nerve"],a:1,ex:"ضعف الـ <span class=\"en\">adduction</span> بعد جراحة على الـ <span class=\"en\">medial pelvic wall</span>، والـ <span class=\"en\">knee extension</span> سليم. يعني الـ <span class=\"en\">obturator nerve</span> (اللي بيغذي معظم عضلات الـ <span class=\"en\">medial compartment</span>) هو المصاب، والـ <span class=\"en\">femoral</span> سليم لأن الـ <span class=\"en\">quadriceps</span> شغال. الـ <span class=\"en\">gluteal</span> والـ <span class=\"en\">fibular</span> مش ليهم علاقة بالـ <span class=\"en\">adduction</span>."},
+  {n:28,sec:"L",q:"A surgeon traces the femoral artery through the adductor canal before it reaches the popliteal fossa. Which muscle forms the anterolateral wall of the canal?",ch:["Adductor longus","Adductor magnus","Vastus medialis","Sartorius"],a:2,ex:"الـ <span class=\"en\">adductor canal</span>: الـ <span class=\"en\">vastus medialis</span> بيعمل الـ <span class=\"en\">anterolateral wall</span>، والـ <span class=\"en\">sartorius</span> بيعمل الـ <span class=\"en\">roof</span>، والـ <span class=\"en\">adductors</span> بيعملوا الـ <span class=\"en\">posterior wall</span>. السؤال بيسأل عن الـ <span class=\"en\">anterolateral</span>، فالإجابة <span class=\"en\">vastus medialis</span>."},
+  {n:29,sec:"L",q:"After a proximal sciatic nerve injury, electromyography in a 25-year-old man shows denervation of semitendinosus, semimembranosus and the long head of biceps femoris. The short head of biceps femoris is spared. Which nerve division is selectively affected?",ch:["Common fibular division of the sciatic nerve","Anterior division of the obturator nerve","Posterior division of the obturator nerve","Tibial division of the sciatic nerve"],a:3,ex:"العضلات اللي فيها <span class=\"en\">denervation</span> هي الـ <span class=\"en\">semitendinosus</span> والـ <span class=\"en\">semimembranosus</span> والـ <span class=\"en\">long head of biceps femoris</span>، وكلهم بياخدوا من الـ <span class=\"en\">tibial division</span>. الـ <span class=\"en\">short head</span> اتساب سليم لأنه بياخد من الـ <span class=\"en\">common fibular division</span>، فالقسمة المصابة هي الـ <span class=\"en\">tibial</span>. اختيارات الـ <span class=\"en\">obturator</span> مالهاش علاقة بالـ <span class=\"en\">hamstrings</span>."},
+  {n:30,sec:"L",q:"A 42-year-old patient has an isolated lesion of the inferior gluteal nerve after pelvic surgery. Which muscle is directly denervated?",ch:["Gluteus minimus","Tensor fasciae latae","Gluteus maximus","Gluteus medius"],a:2,ex:"الـ <span class=\"en\">inferior gluteal nerve</span> لوحده هو اللي بيغذي الـ <span class=\"en\">gluteus maximus</span>. الـ <span class=\"en\">gluteus minimus</span> والـ <span class=\"en\">medius</span> والـ <span class=\"en\">tensor fasciae latae</span> كلهم بياخدوا من الـ <span class=\"en\">superior gluteal</span>، فمش هما اللي هيتأثروا في إصابة الـ <span class=\"en\">inferior</span>."},
+  {n:31,sec:"L",q:"A 50-year-old patient has selective paralysis of gluteus maximus. Which everyday activity is particularly difficult because it requires powerful hip extension?",ch:["Standing on one leg without pelvic tilt","Rising from a low chair","Adducting the thigh against resistance","Extending the knee while seated"],a:1,ex:"الـ <span class=\"en\">gluteus maximus</span> هو أقوى <span class=\"en\">extensor</span> للـ <span class=\"en\">hip</span> وبيدخل في الأنشطة اللي محتاجة قوة زي القيام من كرسي واطي والجري والسلالم. فلو اتشل، أصعب حاجة القيام من كرسي واطي. الوقوف على رجل واحدة بيمتحن الـ <span class=\"en\">abductors</span>، والـ <span class=\"en\">adduction</span> والـ <span class=\"en\">knee extension</span> مش وظيفته."},
+  {n:32,sec:"L",q:"A deep gluteal mass is located immediately superior to piriformis within the greater sciatic foramen. Which neurovascular bundle is most at risk?",ch:["Sciatic nerve and inferior gluteal vessels","Inferior gluteal nerve and vessels","Internal pudendal vessels and pudendal nerve","Superior gluteal nerve and vessels"],a:3,ex:"الكتلة فوق الـ <span class=\"en\">piriformis</span> جوه الـ <span class=\"en\">greater sciatic foramen</span>. الملف بيقول إن الـ <span class=\"en\">superior gluteal nerve</span> والـ <span class=\"en\">vessels</span> هما الوحيدين اللي بيعّدوا فوق الـ <span class=\"en\">piriformis</span>، فدول اللي في خطر. الباقي كله بيعّدي تحت العضلة."},
+  {n:33,sec:"L",q:"After right hip surgery, a patient stands on the right leg and the left side of the pelvis drops. Hip extension against resistance is preserved. Which lesion best explains this pattern?",ch:["Right superior gluteal nerve","Left inferior gluteal nerve","Left superior gluteal nerve","Right inferior gluteal nerve"],a:0,ex:"واقف على الرجل اليمين والـ <span class=\"en\">pelvis</span> بتهبط ناحية الشمال = ضعف الـ <span class=\"en\">abductors</span> في الرجل اللي شايلة (اليمين)، ودي بتاخد الـ <span class=\"en\">superior gluteal</span>. والـ <span class=\"en\">hip extension</span> محفوظ، يعني الـ <span class=\"en\">gluteus maximus</span> سليم والإصابة مش في الـ <span class=\"en\">inferior</span>. النتيجة إن الإصابة في الـ <span class=\"en\">right superior gluteal nerve</span>."},
+  {n:34,sec:"L",q:"During exploration of a posterior knee wound, a surgeon identifies a tendon forming the superolateral boundary of the popliteal fossa. Which muscle forms this boundary?",ch:["Lateral head of gastrocnemius","Semitendinosus","Semimembranosus","Biceps femoris"],a:3,ex:"حواف الـ <span class=\"en\">popliteal fossa</span>: الـ <span class=\"en\">biceps femoris</span> بيعمل الحد الـ <span class=\"en\">superolateral</span>، والـ <span class=\"en\">semitendinosus</span> والـ <span class=\"en\">semimembranosus</span> بيعملوا الـ <span class=\"en\">superomedial</span>. والسؤال عن الـ <span class=\"en\">superolateral</span>، فالإجابة <span class=\"en\">biceps femoris</span>."},
+  {n:35,sec:"L",q:"An ultrasound examination at the midpoint of the popliteal fossa identifies three major neurovascular structures. Which sequence correctly describes their arrangement from superficial to deep?",ch:["Popliteal artery, popliteal vein, tibial nerve","Tibial nerve, popliteal vein, popliteal artery","Popliteal vein, tibial nerve, popliteal artery","Tibial nerve, popliteal artery, popliteal vein"],a:1,ex:"في نص الـ <span class=\"en\">popliteal fossa</span> الترتيب من الأكثر سطحية للأعمق: الـ <span class=\"en\">tibial nerve</span> الأول، وبعده الـ <span class=\"en\">popliteal vein</span>، وأعمق واحد الـ <span class=\"en\">popliteal artery</span>. أي ترتيب تاني بيحط الشريان في مكان مش مكانه."}
+];
+
+const LETTERS = ["A","B","C","D"];
+const AR_NUM = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+const toAr = (n) => String(n).split("").map((d) => AR_NUM[+d] ?? d).join("");
+const STORE_KEY = "msk-quiz-progress-v1";
+
+const app = document.getElementById("app");
+const topbar = document.getElementById("topbar");
+const counterEl = document.getElementById("counter");
+const scoreEl = document.getElementById("scorechip");
+const progressEl = document.getElementById("progress");
+
+let state = {
+  started: false,
+  order: [],        // question numbers in play
+  pos: 0,           // index in order
+  answers: {},      // question number -> chosen index
+  mode: "all"       // "all" | "wrong"
+};
+
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function load() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return;
+    const s = JSON.parse(raw);
+    if (s && Array.isArray(s.order) && s.order.length) state = Object.assign(state, s);
+  } catch (e) {}
+}
+function reset() {
+  state = { started: false, order: [], pos: 0, answers: {}, mode: "all" };
+  try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+}
+
+function scoreCount() {
+  let c = 0;
+  Object.keys(state.answers).forEach((k) => {
+    const q = QUESTIONS.find((x) => x.n === +k);
+    if (q && state.answers[k] === q.a) c++;
+  });
+  return c;
+}
+function answeredCount() { return Object.keys(state.answers).length; }
+
+function renderHeader() {
+  if (!state.started) { topbar.hidden = true; return; }
+  topbar.hidden = false;
+  const total = state.order.length;
+  const done = Math.min(state.pos, total);
+  counterEl.textContent = "سؤال " + toAr(Math.min(state.pos + 1, total)) + " من " + toAr(total);
+  scoreEl.textContent = "صح " + toAr(scoreCount());
+  progressEl.style.width = Math.round((done / total) * 100) + "%";
+}
+
+function startScreen() {
+  topbar.hidden = true;
+  const total = QUESTIONS.length;
+  app.innerHTML =
+    '<section class="hero">' +
+      '<span class="badge">مراجعة MSK · الأناتومي</span>' +
+      '<h1>بنك أسئلة الأناتومي<br>اختبر نفسك</h1>' +
+      '<p>٣٥ سؤال اختيار من متعدد، تختار الإجابة بالضغط عليها، ويظهرلك فورًا صح ولا غلط مع الإجابة الصح والشرح.</p>' +
+      '<div class="stats">' +
+        '<div class="stat"><b>' + toAr(total) + '</b><span>سؤال</span></div>' +
+        '<div class="stat"><b>٢٥ و١٠</b><span>طرف علوي وسفلي</span></div>' +
+        '<div class="stat"><b>١ – ٣٥</b><span>بنفس ترتيب الملف</span></div>' +
+      '</div>' +
+      '<button class="btn" id="begin">ابدأ الأسئلة</button>' +
+      (answeredCount() ? '<button class="btn ghost" id="resume">كمّل من حيث ما وقفت (' + toAr(answeredCount()) + ' محلول)</button>' : '') +
+      '<div class="encouragement">خد وقتك في كل سؤال — الهدف تفهم ليه، مش الدرجة.</div>' +
+      '<div class="foot">كل حاجة على تليفونك — مفيش تسجيل ولا بيانات بتطلع من الجهاز.</div>' +
+    '</section>';
+  document.getElementById("begin").onclick = () => {
+    state = { started: true, order: QUESTIONS.map((q) => q.n), pos: 0, answers: {}, mode: "all" };
+    save(); render();
+  };
+  const r = document.getElementById("resume");
+  if (r) r.onclick = () => { state.started = true; save(); render(); };
+}
+
+function finishScreen() {
+  topbar.hidden = true;
+  const total = state.order.length;
+  const score = scoreCount();
+  const pct = Math.round((score / total) * 100);
+  const wrong = state.order.filter((n) => {
+    const q = QUESTIONS.find((x) => x.n === n);
+    return q && state.answers[n] !== q.a;
+  });
+  let msg = "يلا نراجع اللي غلطت فيه ونعديه تاني.";
+  if (pct >= 90) msg = "عاش يا دكتور! جاهز للكويز.";
+  else if (pct >= 75) msg = "كويس جدًا — راجع الغلطات بس وهتبقى تمام.";
+  else if (pct >= 50) msg = "أساس كويس، محتاج مراجعة سريعة لللي غلطت فيه.";
+  else msg = "متقلقش — دي مراجعة، اقرأ الشروح وأعدها تاني.";
+
+  let list = "";
+  if (wrong.length) {
+    list = '<h3 style="margin:18px 0 6px;font-size:17px">اللي محتاج تراجعه (' + toAr(wrong.length) + ')</h3><ul class="wronglist">';
+    wrong.forEach((n) => {
+      const q = QUESTIONS.find((x) => x.n === n);
+      list += '<li><span class="wn">' + toAr(q.n) + '</span> <span class="wa">' + LETTERS[q.a] + ". " + q.ch[q.a] + "</span></li>";
+    });
+    list += "</ul>";
+  }
+
+  app.innerHTML =
+    '<section class="card" style="text-align:center">' +
+      '<div class="muted">نتيجتك</div>' +
+      '<div class="scorebig">' + toAr(score) + '<small> من ' + toAr(total) + '</small></div>' +
+      '<div class="chip good" style="display:inline-block;margin-top:8px">' + toAr(pct) + '%</div>' +
+      '<p class="muted" style="margin-top:12px">' + msg + '</p>' +
+      (wrong.length ? '<button class="btn" id="redo">أعد اللي غلطت فيه (' + toAr(wrong.length) + ')</button>' : '') +
+      '<button class="btn ghost" id="again">ابدأ من الأول</button>' +
+      '<div class="encouragement">بالتوفيق يا دكتور 🩵</div>' +
+    '</section>' + list;
+
+  const redo = document.getElementById("redo");
+  if (redo) redo.onclick = () => {
+    state = { started: true, order: wrong.slice(), pos: 0, answers: {}, mode: "wrong" };
+    save(); render();
+  };
+  document.getElementById("again").onclick = () => { reset(); render(); };
+}
+
+function questionScreen() {
+  const n = state.order[state.pos];
+  const q = QUESTIONS.find((x) => x.n === n);
+  const chosen = state.answers[n];
+  const answered = typeof chosen === "number";
+  const isRight = answered && chosen === q.a;
+
+  renderHeader();
+
+  const secLabel = q.sec === "U" ? "الطرف العلوي" : "الطرف السفلي";
+  const secEn = q.sec === "U" ? "Upper Limb" : "Lower Limb";
+
+  let choicesHtml = "";
+  q.ch.forEach((text, i) => {
+    let cls = "choice";
+    if (answered) {
+      if (i === q.a) cls += " correct";
+      else if (i === chosen) cls += " wrong";
+      else cls += " dim";
+    }
+    choicesHtml +=
+      '<button class="' + cls + '" data-i="' + i + '"' + (answered ? " disabled" : "") + ">" +
+        '<span class="letter">' + LETTERS[i] + "</span>" +
+        '<span class="txt">' + text + "</span>" +
+      "</button>";
+  });
+
+  let verdict = "";
+  if (answered) {
+    verdict =
+      '<div class="verdict ' + (isRight ? "ok" : "no") + '">' +
+        "<h2>" + (isRight ? "صح ✓" : "غلط ✕") + "</h2>" +
+        '<div class="answerline">الإجابة الصح: ' + LETTERS[q.a] + " — " + q.ch[q.a] + "</div>" +
+        '<div class="explain">' + q.ex + "</div>" +
+      "</div>" +
+      '<button class="btn" id="next">' + (state.pos + 1 >= state.order.length ? "شوف النتيجة" : "السؤال اللي بعده") + "</button>";
+  } else {
+    verdict = '<div class="muted" style="margin-top:12px">اختار إجابة من الأربعة.</div>';
+  }
+
+  app.innerHTML =
+    '<section class="card">' +
+      '<div class="band"><span class="sec-ar">' + secLabel + '</span><span>' + secEn + "</span></div>" +
+      '<div class="qnum"><b>' + toAr(q.n) + "</b><span>سؤال " + toAr(q.n) + " من ٣٥</span></div>" +
+      '<div class="stem">' + q.q + "</div>" +
+      '<div class="choices">' + choicesHtml + "</div>" +
+      verdict +
+    "</section>" +
+    (state.mode === "wrong" ? '<div class="foot">إعادة الأسئلة اللي غلطت فيها</div>' : "");
+
+  app.querySelectorAll(".choice").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (typeof state.answers[n] === "number") return;
+      state.answers[n] = +btn.dataset.i;
+      save(); render();
+    });
+  });
+
+  const next = document.getElementById("next");
+  if (next && answered) {
+    const v = app.querySelector(".verdict");
+    if (v && v.scrollIntoView) setTimeout(() => v.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+  }
+  if (next) next.onclick = () => {
+    if (state.pos + 1 >= state.order.length) { finishScreen(); return; }
+    state.pos += 1; save(); render();
+  };
+}
+
+function render() {
+  if (!state.started) return startScreen();
+  if (state.pos >= state.order.length) return finishScreen();
+  questionScreen();
+}
+
+load();
+render();
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && document.getElementById("next")) document.getElementById("next").click();
+});
+
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
